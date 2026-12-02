@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "mock-api": "json-server --watch db.json --port 4000",
+    "dev:all": "concurrently \"npm:dev\" \"npm:mock-api\""
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
@@ -23,6 +25,8 @@
     "@vitejs/devtools-rolldown": "^0.8.3",
     "@vitejs/devtools-vite": "^0.8.3",
     "@vitejs/plugin-react": "^6.3.0",
+    "concurrently": "^10.1.0",
+    "json-server": "^1.0.0-beta.15",
     "oxlint": "^1.94.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.0"
